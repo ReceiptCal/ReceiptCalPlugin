@@ -23,7 +23,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-063022?style=flat-square"></a>
   <img alt="Hosted MCP with OAuth sign-in" src="https://img.shields.io/badge/MCP%20%C2%B7%20OAuth-127A3D?style=flat-square">
-  <a href="https://github.com/ReceiptCal/receiptcal-plugin/actions/workflows/validate.yml"><img alt="Validate workflow" src="https://img.shields.io/github/actions/workflow/status/ReceiptCal/receiptcal-plugin/validate.yml?branch=main&style=flat-square&label=validate&color=127A3D"></a>
+  <a href="https://github.com/ReceiptCal/ReceiptCalPlugin/actions/workflows/validate.yml"><img alt="Validate workflow" src="https://img.shields.io/github/actions/workflow/status/ReceiptCal/ReceiptCalPlugin/validate.yml?branch=main&style=flat-square&label=validate&color=127A3D"></a>
   <img alt="Status: developer preview" src="https://img.shields.io/badge/status-developer%20preview-56675F?style=flat-square">
 </p>
 
@@ -73,7 +73,7 @@ Add a custom connector with the URL `https://mcp.receiptcal.com/mcp`, then sign 
 **Claude Code**
 
 ```sh
-claude plugin marketplace add ReceiptCal/receiptcal-plugin
+claude plugin marketplace add ReceiptCal/ReceiptCalPlugin
 claude plugin install receiptcal@receiptcal-plugins
 ```
 
@@ -155,7 +155,7 @@ npm run configure:local   # optional: writes an ignored .mcp.local.json for the 
 
 [Service privacy](https://mcp.receiptcal.com/privacy) · [Service terms](https://mcp.receiptcal.com/terms) · [Security reporting](SECURITY.md)
 
-File code bugs with synthetic reproduction steps in [GitHub issues](https://github.com/ReceiptCal/receiptcal-plugin/issues). Never include receipts, health details, chats, account identifiers, tokens or screenshots with personal data; account-specific reports belong in ReceiptCal's private support flow.
+File code bugs with synthetic reproduction steps in [GitHub issues](https://github.com/ReceiptCal/ReceiptCalPlugin/issues). Never include receipts, health details, chats, account identifiers, tokens or screenshots with personal data; account-specific reports belong in ReceiptCal's private support flow.
 
 ### License
 

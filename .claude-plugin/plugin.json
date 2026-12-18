@@ -9,7 +9,7 @@
     "url": "https://receiptcal.com"
   },
   "homepage": "https://receiptcal.com",
-  "repository": "https://github.com/ReceiptCal/receiptcal-plugin",
+  "repository": "https://github.com/ReceiptCal/ReceiptCalPlugin",
   "license": "Apache-2.0",
   "keywords": [
     "receiptcal",

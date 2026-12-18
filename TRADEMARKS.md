@@ -16,4 +16,4 @@
 
 ## Questions and permission
 
-For permission beyond these guidelines, or to report misuse, contact ReceiptCal through [receiptcal.com](https://receiptcal.com) or open an issue at [github.com/ReceiptCal/receiptcal-plugin](https://github.com/ReceiptCal/receiptcal-plugin/issues).
+For permission beyond these guidelines, or to report misuse, contact ReceiptCal through [receiptcal.com](https://receiptcal.com) or open an issue at [github.com/ReceiptCal/ReceiptCalPlugin](https://github.com/ReceiptCal/ReceiptCalPlugin/issues).

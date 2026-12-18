@@ -9,7 +9,7 @@ authors:
   - given-names: Mihir
     family-names: Kavishwar
 version: 0.1.0
-repository-code: "https://github.com/ReceiptCal/receiptcal-plugin"
+repository-code: "https://github.com/ReceiptCal/ReceiptCalPlugin"
 url: "https://receiptcal.com"
 license: Apache-2.0
 keywords:

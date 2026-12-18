@@ -51,3 +51,12 @@ test("OpenAI listing fields fit the directory limits", async () => {
   assert.equal(openai.review.test_cases.negative.length, 3);
   assert.equal(JSON.stringify(openai).match(/password|test_credentials|reviewer_instructions/i), null);
 });
+
+test("the ChatGPT ZIP uses the existing OpenAI app's package name and changes nothing else", async () => {
+  const { withOpenAiName, OPENAI_PACKAGE_NAME } = await import("../scripts/openai-package-name.js");
+  const manifest = await json("plugin.json");
+  const renamed = withOpenAiName(manifest);
+  assert.equal(renamed.name, OPENAI_PACKAGE_NAME);
+  assert.equal(manifest.name, "receiptcal");
+  assert.deepEqual({ ...renamed, name: manifest.name }, manifest);
+});

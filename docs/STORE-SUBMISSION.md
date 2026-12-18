@@ -14,7 +14,7 @@ Portal: <https://platform.openai.com/plugins> → **Upload new or existing plugi
 
 | Step | What to enter |
 | --- | --- |
-| Package | `receiptcal-plugin-0.2.1-openai.zip`: `plugin.json`, `mcp.json`, `skills/` and `assets/` at the root. Build it with `npm run package:openai`. Its `plugin.json` is named `app-6a986df5a76481919bac158250099b32`, the existing OpenAI app's package name (it began as a connector); OpenAI refuses a ZIP with any other name. |
+| Package | `receiptcal-plugin-0.2.1-openai.zip`: `plugin.json`, `mcp.json`, `skills/` and `assets/` at the root. Build it with `npm run package:openai`. Its `plugin.json` is named `app-6a986df5a76481919bac158250099b32`, the existing OpenAI app's package name (it began as a connector); OpenAI refuses a ZIP with any other name. Its `mcp.json` has no `extensions.com.openai.auth`: the app already has its OAuth connection, and OpenAI refuses a ZIP that overrides it. |
 | Listing | Read from `plugin.json` → `extensions.com.openai.interface`: name "ReceiptCal", subtitle "Automatic food logging", description, 3 starter prompts, icons, brand colours, and the website, support, privacy and terms URLs. |
 | Category | **Healthcare**. OpenAI accepts only Productivity, Creativity, Developer Tools, Business & Operations, Data & Analytics, Communication, Education & Research, Security, Finance, Healthcare, Travel, Entertainment or Other. Its checker flags **Other** for ReceiptCal and asks for the fitting category. |
 | MCP server | `https://mcp.receiptcal.com/mcp`, OAuth with client mode **CIMD** (read from `mcp.json`). The server returns `iss` (RFC 9207), so ChatGPT uses `https://chatgpt.com/connector_platform_oauth_redirect`. Client registration accepts any redirect, so nothing needs allowlisting. |

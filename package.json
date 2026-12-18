@@ -20,7 +20,7 @@
     "test": "node --import tsx --test test/*.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "validate": "npm run typecheck && npm test && npm run build && npm run manifests:check",
-    "package:openai": "rm -rf artifacts/openai && mkdir -p artifacts/openai && cp -R plugin.json mcp.json skills assets LICENSE NOTICE artifacts/openai/ && tsx scripts/openai-package-name.ts artifacts/openai/plugin.json && cd artifacts/openai && zip -qr ../receiptcal-plugin-$npm_package_version-openai.zip . -x '.*' && cd .. && rm -rf openai && echo artifacts/receiptcal-plugin-$npm_package_version-openai.zip",
+    "package:openai": "rm -rf artifacts/openai && mkdir -p artifacts/openai && cp -R plugin.json mcp.json skills assets LICENSE NOTICE artifacts/openai/ && tsx scripts/openai-package.ts artifacts/openai && cd artifacts/openai && zip -qr ../receiptcal-plugin-$npm_package_version-openai.zip . -x '.*' && cd .. && rm -rf openai && echo artifacts/receiptcal-plugin-$npm_package_version-openai.zip",
     "sync:claude-plugin": "tsx scripts/sync-claude-plugin.ts"
   },
   "dependencies": {

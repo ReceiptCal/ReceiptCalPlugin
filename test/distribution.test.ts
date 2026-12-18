@@ -53,10 +53,18 @@ test("OpenAI listing fields fit the directory limits", async () => {
 });
 
 test("the ChatGPT ZIP uses the existing OpenAI app's package name and changes nothing else", async () => {
-  const { withOpenAiName, OPENAI_PACKAGE_NAME } = await import("../scripts/openai-package-name.js");
+  const { withOpenAiName, OPENAI_PACKAGE_NAME } = await import("../scripts/openai-package.js");
   const manifest = await json("plugin.json");
   const renamed = withOpenAiName(manifest);
   assert.equal(renamed.name, OPENAI_PACKAGE_NAME);
   assert.equal(manifest.name, "receiptcal");
   assert.deepEqual({ ...renamed, name: manifest.name }, manifest);
+});
+
+test("the ChatGPT ZIP reuses the existing app's OAuth connection instead of overriding it", async () => {
+  const { withoutAuthOverride } = await import("../scripts/openai-package.js");
+  const config = await json("mcp.json");
+  const zipped = withoutAuthOverride(config).mcpServers.receiptcal;
+  assert.deepEqual(zipped, { type: "streamable-http", url: "https://mcp.receiptcal.com/mcp" });
+  assert.ok(config.mcpServers.receiptcal.extensions["com.openai"].auth, "the repository's mcp.json keeps its auth");
 });

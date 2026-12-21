@@ -219,7 +219,7 @@ export const CAPABILITIES: Capability[] = [
     transport: { kind: "http", api: "v2", method: "POST", path: "/meal-intentions/{meal_intention_id}/prepare", pathParameters: ["meal_intention_id"], body: "json" },
   }),
   httpCapability({
-    name: "log_planned_meal_servings", title: "Log servings eaten from a planned meal",
+    name: "log_planned_meal_servings", title: "Prepare servings log for a planned meal",
     description: "Stage logging that the person ate servings of a meal they prepared from a ReceiptCal plan, adding its estimated calories and macros to their food log (estimates for everyday tracking, not medical advice). Nothing changes until the person approves the preview.",
     inputSchema: object({ meal_intention_id: uuid, servings: number({ minimum: 0.25, maximum: 24 }) }, ["meal_intention_id", "servings"]),
     annotations: stageWrite, execution: "prepare", confirmationPrompt: "Log these servings as eaten in ReceiptCal?",
@@ -636,14 +636,14 @@ export const CAPABILITIES: Capability[] = [
     transport: { kind: "http", api: "v2", method: "GET", path: "/recipe-library/preferences", body: "none" },
   }),
   httpCapability({
-    name: "set_recipe_sharing", title: "Set recipe sharing permission",
+    name: "set_recipe_sharing", title: "Prepare recipe sharing change",
     description: "Change sharing only after showing the disclosure returned by get_recipe_sharing. Never infer permission from a recipe request.",
     inputSchema: object({ enabled: boolean(), consent_version: string({ enum: ["recipe-sharing-v1"] }) }, ["enabled", "consent_version"]),
     annotations: { ...stageWrite, idempotentHint: true }, execution: "prepare", confirmationPrompt: "Apply this recipe-sharing choice after showing its disclosure?",
     transport: { kind: "http", api: "v2", method: "PUT", path: "/recipe-library/preferences", body: "json" },
   }),
   httpCapability({
-    name: "withdraw_recipe_contributions", title: "Withdraw recipe contributions",
+    name: "withdraw_recipe_contributions", title: "Prepare withdrawal of recipe contributions",
     description: "Stop future sharing and withdraw this account’s contributions; existing saved cards and meal history remain intact.",
     inputSchema: object({}),
     annotations: { ...stageWrite, idempotentHint: true }, execution: "prepare", confirmationPrompt: "Stop sharing and withdraw your recipe contributions?",
@@ -657,14 +657,14 @@ export const CAPABILITIES: Capability[] = [
     transport: { kind: "http", api: "v2", method: "GET", path: "/meal-requests/{meal_request_id}/contribution", pathParameters: ["meal_request_id"], body: "none" },
   }),
   httpCapability({
-    name: "contribute_recipe", title: "Contribute a saved recipe",
+    name: "contribute_recipe", title: "Prepare saved recipe contribution",
     description: "Offer one owned recipe for community reuse after showing the disclosure and explicit permission. Personal/imported recipes additionally require the user to affirm their right to share; never infer this. Privacy/safety review can keep content private.",
     inputSchema: object({ meal_request_id: uuid, consent_version: string({ enum: ["recipe-sharing-v1"] }), origin: string({ enum: ["generated", "personal", "imported"] }), permission_attested: boolean() }, ["meal_request_id", "consent_version"]),
     annotations: { ...stageWrite, idempotentHint: true }, execution: "prepare", confirmationPrompt: "Share this recipe with the community if it passes privacy and safety review?",
     transport: { kind: "http", api: "v2", method: "POST", path: "/meal-requests/{meal_request_id}/contribution", pathParameters: ["meal_request_id"], body: "json" },
   }),
   httpCapability({
-    name: "withdraw_recipe_contribution", title: "Withdraw a recipe contribution",
+    name: "withdraw_recipe_contribution", title: "Prepare withdrawal of a recipe contribution",
     description: "Withdraw this account’s contribution without deleting anyone’s saved cards or meal history.",
     inputSchema: object({ meal_request_id: uuid }, ["meal_request_id"]),
     annotations: { ...stageWrite, idempotentHint: true }, execution: "prepare", confirmationPrompt: "Withdraw your contribution of this recipe?",

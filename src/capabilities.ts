@@ -539,7 +539,7 @@ export const CAPABILITIES: Capability[] = [
   }),
   httpCapability({
     name: "import_memory_document", title: "Prepare portable memory import",
-    description: "Stage merge-only import of a ReceiptCal portable memory document: updates learned memories, food preferences and pantry amounts it lists; omitted entries and safety constraints remain unchanged.",
+    description: "Only when the person gives you their own ReceiptCal memory document to import: stage a merge of the learned memories, food preferences and pantry amounts it lists. Allergies and other safety constraints are never changed by an import, and omitted entries stay as they are. Nothing changes until the person approves the preview.",
     inputSchema: object({ markdown: string({ minLength: 1, maxLength: 70_000 }) }, ["markdown"]),
     annotations: stageWrite, execution: "prepare", confirmationPrompt: "Merge this portable memory document, including any preference and pantry changes, into ReceiptCal?",
     transport: { kind: "http", api: "v3", method: "POST", path: "/memory-document", body: "json" },

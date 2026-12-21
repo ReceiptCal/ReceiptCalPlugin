@@ -57,9 +57,10 @@ test("marketplace hints describe the current tool call rather than a later confi
   }
 
   const definitions = new Map(toolDefinitions().map((tool) => [String(tool.name), tool]));
+  // Discarding a preview cannot be undone, so OpenAI's scan (guideline 6.3) requires destructiveHint.
   assert.deepEqual(definitions.get("cancel_action")?.annotations, {
     readOnlyHint: false,
-    destructiveHint: false,
+    destructiveHint: true,
     idempotentHint: true,
     openWorldHint: false,
   });

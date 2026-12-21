@@ -29,7 +29,7 @@ export const ROUTE_COVERAGE: RouteCoverage[] = [
   { method: "GET", path: "/api/v2/meal-intentions", disposition: "mcp", capability: "list_meal_intentions" },
   { method: "POST", path: "/api/v2/meal-intentions", disposition: "mcp", capability: "create_meal_intention" },
   { method: "POST", path: "/api/v2/meal-intentions/{meal_intention_id}/prepare", disposition: "mcp", capability: "prepare_meal" },
-  { method: "POST", path: "/api/v2/meal-intentions/{meal_intention_id}/consume", disposition: "mcp", capability: "consume_meal" },
+  { method: "POST", path: "/api/v2/meal-intentions/{meal_intention_id}/consume", disposition: "mcp", capability: "log_planned_meal_servings" },
   { method: "POST", path: "/api/v2/meal-requests", disposition: "mcp", capability: "create_meal_request" },
   { method: "GET", path: "/api/v2/meal-requests/latest", disposition: "mcp", capability: "get_latest_meal_request" },
   { method: "GET", path: "/api/v2/meal-requests/{meal_request_id}", disposition: "mcp", capability: "get_meal_request" },

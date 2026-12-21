@@ -48,7 +48,7 @@ test("path parameters are encoded and excluded from JSON request bodies", async 
     return Response.json({ ok: true });
   };
   const client = new ReceiptCalApiClient(config, fetchMock);
-  const capability = CAPABILITIES.find((entry) => entry.name === "consume_meal")!;
+  const capability = CAPABILITIES.find((entry) => entry.name === "log_planned_meal_servings")!;
   const id = "123e4567-e89b-42d3-a456-426614174000";
   await client.execute(capability, { meal_intention_id: id, servings: 1.5 }, session);
   assert.equal(capturedUrl, `https://v2.example.test/api/v2/meal-intentions/${id}/consume`);

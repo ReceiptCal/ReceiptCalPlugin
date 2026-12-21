@@ -219,10 +219,10 @@ export const CAPABILITIES: Capability[] = [
     transport: { kind: "http", api: "v2", method: "POST", path: "/meal-intentions/{meal_intention_id}/prepare", pathParameters: ["meal_intention_id"], body: "json" },
   }),
   httpCapability({
-    name: "consume_meal", title: "Log consumed servings",
+    name: "log_planned_meal_servings", title: "Log servings eaten from a planned meal",
     description: "Stage logging that the person ate servings of a meal they prepared from a ReceiptCal plan, adding its estimated calories and macros to their food log (estimates for everyday tracking, not medical advice). Nothing changes until the person approves the preview.",
     inputSchema: object({ meal_intention_id: uuid, servings: number({ minimum: 0.25, maximum: 24 }) }, ["meal_intention_id", "servings"]),
-    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Log these servings as consumed in ReceiptCal?",
+    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Log these servings as eaten in ReceiptCal?",
     transport: { kind: "http", api: "v2", method: "POST", path: "/meal-intentions/{meal_intention_id}/consume", pathParameters: ["meal_intention_id"], body: "json" },
   }),
   httpCapability({

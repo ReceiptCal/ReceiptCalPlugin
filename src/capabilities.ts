@@ -158,7 +158,7 @@ export const CAPABILITIES: Capability[] = [
   httpCapability({
     name: "get_profile",
     title: "Get household profile",
-    description: "Read household size, food preferences, allergies, targets, and planning defaults.",
+    description: "Read the household profile ReceiptCal plans meals with: household size, food preferences, allergies and intolerances, nutrition targets, and planning defaults. Allergies are sensitive: they are only ones the person saved (never inferred), and are used only to keep meal, recipe and grocery suggestions safe. Don't repeat them unless the person asks.",
     inputSchema: object({}), annotations: readOnly, execution: "immediate",
     transport: { kind: "http", api: "v2", method: "GET", path: "/profile", body: "none" },
   }),
@@ -177,7 +177,7 @@ export const CAPABILITIES: Capability[] = [
   httpCapability({
     name: "update_profile",
     title: "Prepare household profile update",
-    description: "Stage an update to household, food-preference, allergy, retailer, timing, or nutrition-target settings.",
+    description: "Stage an update to the person's household, food-preference, allergy, retailer, timing, or nutrition-target settings, using only what they stated. Allergies are sensitive: they are only ones the person saved (never inferred), and are used only to keep meal, recipe and grocery suggestions safe. Nothing changes until the person approves the preview.",
     inputSchema: object({
       household_size: integer({ minimum: 1, maximum: 20 }),
       allergies: stringArray(20), dietary_preferences: stringArray(20),
@@ -187,7 +187,7 @@ export const CAPABILITIES: Capability[] = [
       calorie_target: number({ exclusiveMinimum: 0 }), protein_target_g: number({ exclusiveMinimum: 0 }),
     }),
     annotations: stageWrite, execution: "prepare",
-    confirmationPrompt: "Save these ReceiptCal household profile changes?",
+    confirmationPrompt: "Save these ReceiptCal household profile changes? Any allergies are kept in your profile only to keep suggestions safe, and you can remove them anytime.",
     transport: { kind: "http", api: "v2", method: "PUT", path: "/profile", body: "json" },
   }),
   httpCapability({
@@ -220,7 +220,7 @@ export const CAPABILITIES: Capability[] = [
   }),
   httpCapability({
     name: "consume_meal", title: "Log consumed servings",
-    description: "Stage logging consumed servings for a prepared meal intention and its nutrition.",
+    description: "Stage logging that the person ate servings of a meal they prepared from a ReceiptCal plan, adding its estimated calories and macros to their food log (estimates for everyday tracking, not medical advice). Nothing changes until the person approves the preview.",
     inputSchema: object({ meal_intention_id: uuid, servings: number({ minimum: 0.25, maximum: 24 }) }, ["meal_intention_id", "servings"]),
     annotations: stageWrite, execution: "prepare", confirmationPrompt: "Log these servings as consumed in ReceiptCal?",
     transport: { kind: "http", api: "v2", method: "POST", path: "/meal-intentions/{meal_intention_id}/consume", pathParameters: ["meal_intention_id"], body: "json" },
@@ -305,9 +305,9 @@ export const CAPABILITIES: Capability[] = [
   }),
   httpCapability({
     name: "merge_food_preferences", title: "Prepare food-preference merge",
-    description: "Stage merging newly stated allergies, dietary preferences, disliked ingredients, or cuisines into the ReceiptCal profile.",
+    description: "Stage adding allergies, dietary preferences, disliked ingredients, or cuisines the person just stated to their ReceiptCal profile. Use only what they said; never infer allergies or medical needs. Allergies are used only to keep suggestions safe. Nothing changes until the person approves the preview.",
     inputSchema: object({ allergies: stringArray(20), dietary_preferences: stringArray(20), disliked_ingredients: stringArray(50), preferred_cuisines: stringArray(20) }),
-    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Merge these food preferences into the ReceiptCal profile?",
+    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Save these food preferences to your ReceiptCal profile? Any allergies are kept only to keep suggestions safe, and you can remove them anytime.",
     transport: { kind: "http", api: "v2", method: "POST", path: "/voice/preferences", body: "json" },
   }),
   httpCapability({
@@ -483,19 +483,19 @@ export const CAPABILITIES: Capability[] = [
   }),
   httpCapability({
     name: "list_safety_constraints", title: "List food safety constraints",
-    description: "Read confirmed allergies, intolerances, dietary restrictions, and excluded foods from the personalized profile.",
+    description: "Read the allergies, intolerances, dietary restrictions, and excluded foods the person confirmed in ReceiptCal (never inferred), to keep meal, recipe and grocery suggestions safe. Don't repeat them unless the person asks.",
     inputSchema: object({}), annotations: readOnly, execution: "immediate",
     transport: { kind: "http", api: "v3", method: "GET", path: "/safety", body: "none" },
   }),
   httpCapability({
     name: "upsert_safety_constraint", title: "Prepare food safety constraint",
-    description: "Stage adding or updating a confirmed food allergy, intolerance, dietary restriction, or excluded food.",
+    description: "Stage saving one food allergy, intolerance, dietary restriction, or excluded food the person stated, so ReceiptCal keeps it out of suggestions. Save only what they asked to save. Nothing changes until the person approves the preview.",
     inputSchema: object({
       type: string({ enum: ["allergy", "intolerance", "dietary_restriction", "excluded_food"] }),
       name: string({ minLength: 1, maxLength: 80 }), severity: string({ enum: ["unknown", "mild", "moderate", "severe"] }),
       source: string({ enum: ["settings", "voice_onboarding", "voice", "import"] }), notes: string({ maxLength: 300 }),
     }, ["type", "name"]),
-    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Save this food safety constraint to ReceiptCal?",
+    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Save this food safety constraint to your ReceiptCal profile? It is kept only to keep suggestions safe, and you can remove it anytime.",
     transport: { kind: "http", api: "v3", method: "POST", path: "/safety", body: "json" },
   }),
   httpCapability({
@@ -533,7 +533,7 @@ export const CAPABILITIES: Capability[] = [
   }),
   httpCapability({
     name: "export_memory_document", title: "Export portable memory document",
-    description: "Render the account's food preferences, pantry, learned food memories and (read-only) safety constraints as a portable ReceiptCal Markdown document.",
+    description: "Only when the person asks to export or move their ReceiptCal memory: render their food preferences, pantry, learned food memories and saved allergies and intolerances as a portable Markdown document for them. Read-only.",
     inputSchema: object({}), annotations: readOnly, execution: "immediate",
     transport: { kind: "http", api: "v3", method: "GET", path: "/memory-document", body: "none" },
   }),
@@ -552,9 +552,9 @@ export const CAPABILITIES: Capability[] = [
   }),
   httpCapability({
     name: "advance_onboarding", title: "Prepare personalized onboarding turn",
-    description: "Stage one text onboarding turn that can update the food profile and confirmed allergy constraints.",
+    description: "Stage one turn of ReceiptCal's personalization setup from the person's own reply, which can save food preferences and allergies they state. Never infer allergies or medical needs. Nothing changes until the person approves the preview.",
     inputSchema: object({ transcript: string({ minLength: 1, maxLength: 2_000 }) }, ["transcript"]),
-    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Apply this onboarding response to your ReceiptCal personalization?",
+    annotations: stageWrite, execution: "prepare", confirmationPrompt: "Apply this answer to your ReceiptCal personalization? Any allergies you mentioned are kept only to keep suggestions safe, and you can remove them anytime.",
     transport: { kind: "http", api: "v3", method: "POST", path: "/onboarding/turn", body: "json" },
   }),
   httpCapability({
@@ -572,8 +572,8 @@ export const CAPABILITIES: Capability[] = [
   }),
   httpCapability({
     name: "get_task_context", title: "Get bounded personalization context",
-    description: "Read the minimum safety, profile, memory, and pantry context needed for one supported task.",
-    inputSchema: object({ task: string({ enum: ["recommendation", "voice", "pantry", "portion"] }) }),
+    description: "Read only the context one ReceiptCal task needs (recommendation, voice, pantry, or portion): the person's saved allergies and food profile, relevant memories, and pantry items, so suggestions respect their allergies.",
+    inputSchema: object({ task: string({ enum: ["recommendation", "voice", "pantry", "portion"] }) }, ["task"]),
     annotations: readOnly, execution: "immediate",
     transport: { kind: "http", api: "v3", method: "GET", path: "/context", queryParameters: ["task"], body: "none" },
   }),

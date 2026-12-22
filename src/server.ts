@@ -107,14 +107,14 @@ export function toolDefinitions(): JsonObject[] {
     {
       name: "cancel_action",
       title: "Cancel prepared ReceiptCal action",
-      description: "Cancel a staged ReceiptCal action without changing ReceiptCal data.",
+      description: "Discard one staged ReceiptCal action so it can no longer be confirmed. Saved ReceiptCal data is not changed, but the discarded preview cannot be restored.",
       inputSchema: {
         type: "object",
         properties: { action_id: { type: "string", minLength: 1, maxLength: 100 } },
         required: ["action_id"],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     },
   ];
 }

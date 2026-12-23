@@ -37,9 +37,9 @@
     "type": "git",
     "url": "git+https://github.com/ReceiptCal/receiptcal-plugin.git"
   },
-  "homepage": "https://github.com/ReceiptCal/receiptcal-plugin",
+  "homepage": "https://github.com/ReceiptCal/ReceiptCalPlugin",
   "bugs": {
-    "url": "https://github.com/ReceiptCal/receiptcal-plugin/issues"
+    "url": "https://github.com/ReceiptCal/ReceiptCalPlugin/issues"
   },
   "files": [
     "dist/src/",
